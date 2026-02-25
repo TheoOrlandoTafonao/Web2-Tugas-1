@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Category Summary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<!-- Navbar -->
+<nav class="bg-gray-900 text-white px-8 py-4 flex justify-between">
+    <div class="font-semibold text-lg">
+        Spring MVC Lab
+    </div>
+    <div class="space-x-6">
+        <a href="/" class="hover:text-gray-300">Home</a>
+        <a href="/products" class="hover:text-gray-300">Produk</a>
+        <a href="/about" class="hover:text-gray-300">About</a>
+    </div>
+</nav>
+
+<!-- Content -->
+<div class="max-w-4xl mx-auto mt-10 bg-white shadow-md rounded-lg p-8">
+
+    <h1 class="text-3xl font-bold mb-6">
+        Daftar Kategori Produk
+    </h1>
+
+    <table class="w-full border-collapse">
+        <thead>
+        <tr class="bg-gray-200 text-left">
+            <th class="p-4">Kategori</th>
+            <th class="p-4">Jumlah Produk</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="entry : ${summary}"
+            class="border-b hover:bg-gray-50 transition">
+
+            <td class="p-4">
+                <a th:href="@{'/products/category/' + ${entry.key}}"
+                   class="text-blue-600 font-medium hover:underline"
+                   th:text="${entry.key}">
+                </a>
+            </td>
+
+            <td class="p-4 font-semibold"
+                th:text="${entry.value}">
+            </td>
+
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<!-- Footer -->
+<footer class="text-center text-gray-500 mt-10 pb-6">
+    Spring MVC Lab © 2026
+</footer>
+
+</body>
+</html>
